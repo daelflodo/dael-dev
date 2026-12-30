@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import avatar from '../assets/dael-avatar.png';
-import { personal, socialLinks, stats } from '../data/portfolioData';
+import avatar from '../assets/dael-avatar.webp';
+import { socialLinks, stats } from '../data/portfolioData';
 
 const ROLES = [
   'Backend Developer',
-  'NestJS Expert',
-  'Microservices Architect',
+  'NestJS & TypeScript',
+  'Microservicios',
   'Event-Driven Architecture',
   'API Designer',
   'TypeScript Developer',
@@ -44,14 +44,14 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center bg-grid overflow-hidden"
+      className="relative min-h-screen flex flex-col bg-grid overflow-hidden"
     >
       {/* Floating orbs */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-cyan opacity-10 blur-[120px] orb-1 pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-blue-600 opacity-10 blur-[100px] orb-2 pointer-events-none" />
       <div className="absolute top-3/4 left-1/2 w-64 h-64 rounded-full bg-cyan opacity-5 blur-[80px] orb-3 pointer-events-none" />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-12 items-center">
+      <div className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-6 pt-24 pb-12 grid md:grid-cols-2 gap-12 items-center">
 
         {/* Left – text */}
         <div className="fade-in-up">
@@ -71,44 +71,27 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* <p className="text-white/60 leading-relaxed mb-8 max-w-lg text-sm md:text-base">
-            {personal.bio.slice(0, 200)}...
-          </p> */}
+          <p className="text-white/60 leading-relaxed mb-8 max-w-lg text-sm md:text-base">
+            Diseño y construyo APIs y plataformas backend seguras con NestJS y PostgreSQL.
+            Hoy desarrollo CHW Learning Hub en El Sol Neighborhood Educational Center.
+          </p>
 
-          {/* CTA Buttons */}
-          {/* <div className="flex flex-wrap gap-3 mb-10">
+          <div className="flex flex-wrap gap-3 mb-8">
             <a
               href="#projects"
               className="px-6 py-3 rounded-full bg-cyan text-navy font-bold text-sm hover:shadow-glow hover:scale-105 transition-all duration-200"
             >
               <i className="fa-solid fa-code mr-2" />
-              Ver Proyectos
+              Ver proyectos
             </a>
             <a
               href="#contact"
               className="px-6 py-3 rounded-full border border-cyan/40 text-white font-semibold text-sm hover:border-cyan hover:text-cyan transition-all duration-200"
             >
               <i className="fa-solid fa-envelope mr-2" />
-              Contáctame
+              Contacto
             </a>
-            <a
-              href={personal.cvLandingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full border border-white/20 text-white/70 font-semibold text-sm hover:border-white/50 hover:text-white transition-all duration-200"
-            >
-              <i className="fa-solid fa-arrow-up-right-from-square mr-2" />
-              Ver CV
-            </a>
-            <a
-              href={personal.cvPath}
-              download
-              className="px-6 py-3 rounded-full border border-cyan/30 text-cyan/80 font-semibold text-sm hover:border-cyan hover:text-cyan transition-all duration-200"
-            >
-              <i className="fa-solid fa-download mr-2" />
-              Descargar CV
-            </a>
-          </div> */}
+          </div>
 
           {/* Social links */}
           <div className="flex gap-4">
@@ -129,9 +112,7 @@ export default function Hero() {
 
         {/* Right – avatar with spinning ring */}
         <div className="flex justify-center items-center">
-          {/* <div className="relative w-72 h-72 md:w-80 md:h-80"> */}
-            {/* Spinning ring */}
-            <div className="relative w-96 h-96 md:w-[400px] md:h-[400px]">
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[400px] lg:h-[400px]">
             <div
               className="absolute inset-[-6px] rounded-full"
               style={{
@@ -143,17 +124,14 @@ export default function Hero() {
             <img
               src={avatar}
               alt="David Elias Flores"
-              className="absolute inset-[6px] rounded-full w-[calc(100%-12px)] h-[calc(100%-12px)] object-fillcover object-topcnbjc z-10"
-                            // className="absolute inset-[6px] rounded-full w-[calc(100%-12px)] h-[calc(100%-12px)] object-contain z-10"
-
-              
+              className="absolute inset-[6px] rounded-full w-[calc(100%-12px)] h-[calc(100%-12px)] object-cover z-10"
             />
           </div>
         </div>
       </div>
 
       {/* Stats bar */}
-      <div className="absolute bottom-0 left-0 right-0 border-t border-cyan/10 bg-navy/50 backdrop-blur-sm">
+      <div className="relative z-10 border-t border-cyan/10 bg-navy/50 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-6 py-4 grid grid-cols-2 md:grid-cols-4 gap-4">
           {stats.map((s) => (
             <div key={s.label} className="flex items-center gap-3">

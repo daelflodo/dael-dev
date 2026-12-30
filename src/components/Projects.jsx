@@ -46,10 +46,12 @@ function FrontendCard({ project }) {
 }
 
 function BackendCard({ project }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(Boolean(project.featured));
 
   return (
-    <div className="rounded-2xl border border-cyan/10 bg-white/[0.02] p-6 hover:border-cyan/30 transition-all duration-300">
+    <div className={`rounded-2xl border bg-white/[0.02] p-6 hover:border-cyan/30 transition-all duration-300 ${
+      project.featured ? 'md:col-span-2 border-cyan/40 shadow-card' : 'border-cyan/10'
+    }`}>
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
           <h3 className="text-lg font-bold text-white">{project.title}</h3>
@@ -70,7 +72,7 @@ function BackendCard({ project }) {
       <p className="text-white/60 text-sm leading-relaxed mb-4">{project.description}</p>
 
       {/* Activities */}
-      <ul className={`space-y-1.5 mb-4 overflow-hidden transition-all duration-300 ${expanded ? 'max-h-96' : 'max-h-20'}`}>
+      <ul className={`space-y-1.5 mb-4 overflow-hidden transition-all duration-300 ${expanded ? 'max-h-[40rem]' : 'max-h-20'}`}>
         {project.activities.map((a) => (
           <li key={a} className="flex items-start gap-2 text-xs text-white/50">
             <i className="fa-solid fa-terminal text-cyan mt-0.5 flex-shrink-0 text-[10px]" />
@@ -88,6 +90,8 @@ function BackendCard({ project }) {
         </button>
       )}
 
+      {project.note && <p className="text-[11px] text-white/40 mb-4">{project.note}</p>}
+
       <div className="flex flex-wrap gap-1.5">
         {project.technologies.map((t) => (
           <span key={t} className="px-2 py-0.5 rounded-full bg-cyan/5 border border-cyan/20 text-cyan text-[11px] font-medium">
@@ -100,7 +104,7 @@ function BackendCard({ project }) {
 }
 
 export default function Projects() {
-  const [tab, setTab] = useState('frontend');
+  const [tab, setTab] = useState('backend');
 
   return (
     <section id="projects" className="py-24 bg-grid">
@@ -116,17 +120,6 @@ export default function Projects() {
         {/* Tabs */}
         <div className="flex justify-center gap-2 mb-10">
           <button
-            onClick={() => setTab('frontend')}
-            className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ${
-              tab === 'frontend'
-                ? 'bg-cyan text-navy'
-                : 'border border-cyan/30 text-white/60 hover:border-cyan hover:text-cyan'
-            }`}
-          >
-            <i className="fa-solid fa-display mr-2" />
-            Frontend / Full Stack
-          </button>
-          <button
             onClick={() => setTab('backend')}
             className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ${
               tab === 'backend'
@@ -136,6 +129,17 @@ export default function Projects() {
           >
             <i className="fa-solid fa-server mr-2" />
             Backend / APIs
+          </button>
+          <button
+            onClick={() => setTab('frontend')}
+            className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ${
+              tab === 'frontend'
+                ? 'bg-cyan text-navy'
+                : 'border border-cyan/30 text-white/60 hover:border-cyan hover:text-cyan'
+            }`}
+          >
+            <i className="fa-solid fa-display mr-2" />
+            Frontend / Full Stack
           </button>
         </div>
 

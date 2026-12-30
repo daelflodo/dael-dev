@@ -5,8 +5,7 @@ import { personal } from '../data/portfolioData';
 const navLinks = [
   { label: 'Inicio',       href: '#hero' },
   { label: 'Sobre mí',     href: '#about' },
-  { label: 'Tecnologías',  href: '#technologies' },
-  { label: 'Skills',       href: '#skills' },
+  { label: 'Stack',        href: '#skills' },
   { label: 'Experiencia',  href: '#experience' },
   { label: 'Proyectos',    href: '#projects' },
   { label: 'Contacto',     href: '#contact' },
@@ -58,7 +57,7 @@ export default function Navbar() {
             rel="noopener noreferrer"
             className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full border border-cyan text-cyan text-sm font-semibold hover:bg-cyan/10 transition-all duration-200"
           >
-            <i className="fa-solid fa-download text-xs" />
+            <i className="fa-solid fa-arrow-up-right-from-square text-xs" />
             CV
           </a>
 
@@ -89,9 +88,8 @@ export default function Navbar() {
             ))}
             <li>
               <a
-                href={personal.cvLandingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={personal.cvPath}
+                download
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan text-cyan text-sm font-semibold hover:bg-cyan/10 transition-all"
               >
                 <i className="fa-solid fa-download text-xs" />

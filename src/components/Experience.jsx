@@ -52,6 +52,7 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
+                  {exp.note && <p className="text-[11px] text-white/40 mt-3">{exp.note}</p>}
                 </div>
               </div>
             ))}
