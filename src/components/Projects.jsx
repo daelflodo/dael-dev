@@ -90,8 +90,6 @@ function BackendCard({ project }) {
         </button>
       )}
 
-      {project.note && <p className="text-[11px] text-white/40 mb-4">{project.note}</p>}
-
       <div className="flex flex-wrap gap-1.5">
         {project.technologies.map((t) => (
           <span key={t} className="px-2 py-0.5 rounded-full bg-cyan/5 border border-cyan/20 text-cyan text-[11px] font-medium">
